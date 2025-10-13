@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "322083173496",
+    "project_id": "portallomba-ca907",
+    "storage_bucket": "portallomba-ca907.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:322083173496:android:74ad87af344c531f20298d",
+        "android_client_info": {
+          "package_name": "com.project.portallomba"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAqwqVbdKhQQY9xe5Q69S5egXXCoKNesIg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

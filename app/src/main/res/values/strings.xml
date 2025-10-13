@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">PortalLomba</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string-array name="arr_team_or_solo">
+        <item>Solo/Team</item>
+        <item>Solo</item>
+        <item>Team</item>
+    </string-array>
+
+    <string-array name="arr_category">
+        <item>Kategori Lomba</item>
+        <item>Capture The Flag</item>
+        <item>UI/UX</item>
+        <item>Data Mining</item>
+        <item>Business IT Innovation</item>
+        <item>E-Sports</item>
+        <item>Internet of Things</item>
+        <item>Software Development</item>
+        <item>Bug Hunter</item>
+    </string-array>
+</resources>

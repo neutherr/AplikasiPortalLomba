@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="@dimen/spacing_large"
+    tools:context=".fragment.ProfileFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/et_search"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Search"
+                android:textColor="@color/black"
+                android:padding="12dp"
+                android:drawableStart="@drawable/ic_search"
+                android:drawablePadding="@dimen/spacing_large"
+                android:textSize="16sp"
+                android:backgroundTint="#bbb"
+                android:background="@drawable/bg_edit_text"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:gravity="start"
+                android:layout_marginVertical="@dimen/spacing_middle"
+                android:text="Category"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_large"
+                android:orientation="horizontal">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_capture_the_flag"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    app:cardElevation="3dp"
+                    android:layout_marginEnd="@dimen/spacing_large"
+                    android:layout_marginVertical="3dp"
+                    android:layout_marginStart="3dp"
+                    app:contentPaddingRight="10dp"
+                    app:contentPaddingLeft="10dp"
+                    app:contentPaddingBottom="5dp"
+                    app:contentPaddingTop="5dp"
+                    app:cardCornerRadius="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:text="Capture The Flag"/>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_ui_ux"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    app:cardElevation="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_marginVertical="3dp"
+                    android:layout_marginStart="@dimen/spacing_large"
+                    app:contentPaddingRight="10dp"
+                    app:contentPaddingLeft="10dp"
+                    app:contentPaddingBottom="5dp"
+                    app:contentPaddingTop="5dp"
+                    app:cardCornerRadius="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:text="UI/UX"/>
+
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_large"
+                android:orientation="horizontal">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_data_mining"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    app:cardElevation="3dp"
+                    android:layout_marginEnd="@dimen/spacing_large"
+                    android:layout_marginVertical="3dp"
+                    android:layout_marginStart="3dp"
+                    app:contentPaddingRight="10dp"
+                    app:contentPaddingLeft="10dp"
+                    app:contentPaddingBottom="5dp"
+                    app:contentPaddingTop="5dp"
+                    app:cardCornerRadius="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:text="Data Mining"/>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_business_it"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    app:cardElevation="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_marginVertical="3dp"
+                    android:layout_marginStart="@dimen/spacing_large"
+                    app:contentPaddingRight="10dp"
+                    app:contentPaddingLeft="10dp"
+                    app:contentPaddingBottom="5dp"
+                    app:contentPaddingTop="5dp"
+                    app:cardCornerRadius="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:text="Business IT Innovation"/>
+
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_large"
+                android:orientation="horizontal">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_e_sports"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    app:cardElevation="3dp"
+                    android:layout_marginEnd="@dimen/spacing_large"
+                    android:layout_marginVertical="3dp"
+                    android:layout_marginStart="3dp"
+                    app:contentPaddingRight="10dp"
+                    app:contentPaddingLeft="10dp"
+                    app:contentPaddingBottom="5dp"
+                    app:contentPaddingTop="5dp"
+                    app:cardCornerRadius="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:text="E-Sports"/>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_internet_of_things"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    app:cardElevation="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_marginVertical="3dp"
+                    android:layout_marginStart="@dimen/spacing_large"
+                    app:contentPaddingRight="10dp"
+                    app:contentPaddingLeft="10dp"
+                    app:contentPaddingBottom="5dp"
+                    app:contentPaddingTop="5dp"
+                    app:cardCornerRadius="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:text="Internet Of Things"/>
+
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_large"
+                android:orientation="horizontal">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_software_development"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    app:cardElevation="3dp"
+                    android:layout_marginEnd="@dimen/spacing_large"
+                    android:layout_marginVertical="3dp"
+                    android:layout_marginStart="3dp"
+                    app:contentPaddingRight="10dp"
+                    app:contentPaddingLeft="10dp"
+                    app:contentPaddingBottom="5dp"
+                    app:contentPaddingTop="5dp"
+                    app:cardCornerRadius="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:text="Software Development"/>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_bug_hunter"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    app:cardElevation="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_marginVertical="3dp"
+                    android:layout_marginStart="@dimen/spacing_large"
+                    app:contentPaddingRight="10dp"
+                    app:contentPaddingLeft="10dp"
+                    app:contentPaddingBottom="5dp"
+                    app:contentPaddingTop="5dp"
+                    app:cardCornerRadius="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:text="Bug Hunter"/>
+
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:gravity="start"
+                android:layout_marginVertical="@dimen/spacing_middle"
+                android:text="Recently Added"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_data"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:spanCount="3"
+                tools:listitem="@layout/row_item_lomba"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>
