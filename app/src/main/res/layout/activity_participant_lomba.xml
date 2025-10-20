@@ -49,7 +49,7 @@
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    android:text="Lomba Team" />
+                    android:text="Partisipan Lomba" />
 
                 <View
                     android:layout_width="0dp"

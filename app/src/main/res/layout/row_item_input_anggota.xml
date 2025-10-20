@@ -27,19 +27,7 @@
                 android:layout_height="wrap_content"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:text="Ketua" />
-
-            <EditText
-                android:id="@+id/et_nim"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginVertical="5dp"
-                android:background="@drawable/bg_edit_text"
-                android:hint="NIM"
-                android:inputType="text"
-                android:padding="10dp"
-                android:textColor="@color/black"
-                android:textSize="16sp" />
+                android:text="Peserta" />
 
             <EditText
                 android:id="@+id/et_name"
@@ -52,6 +40,19 @@
                 android:padding="10dp"
                 android:textColor="@color/black"
                 android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/et_institusi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="5dp"
+                android:background="@drawable/bg_edit_text"
+                android:hint="Asal Sekolah / Institusi / Kampus"
+                android:inputType="text"
+                android:padding="10dp"
+                android:textColor="@color/black"
+                android:textSize="16sp" />
+
 
             <EditText
                 android:id="@+id/et_email"

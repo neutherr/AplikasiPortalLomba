@@ -20,4 +20,13 @@
         <item>Software Development</item>
         <item>Bug Hunter</item>
     </string-array>
+
+    <string-array name="arr_status">
+        <item>Pilih Status</item>
+        <item>SMP</item>
+        <item>SMA</item>
+        <item>Mahasiswa</item>
+        <item>Umum</item>
+    </string-array>
+
 </resources>

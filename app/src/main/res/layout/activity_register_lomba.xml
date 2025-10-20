@@ -52,7 +52,7 @@
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    android:text="Lomba Team" />
+                    android:text="Form Pendaftaran Lomba" />
 
                 <View
                     android:layout_width="0dp"

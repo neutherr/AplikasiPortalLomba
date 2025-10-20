@@ -18,10 +18,15 @@ class LoginActivity : AppCompatActivity() {
     lateinit var binding: ActivityLoginBinding
     lateinit var firebaseAuth: FirebaseAuth
     lateinit var loading : ProgressDialog
+    lateinit var context: Context
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // --- PERBAIKAN TYPO DI SINI ---
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        context = this@LoginActivity
 
         firebaseAuth = FirebaseAuth.getInstance()
 
@@ -38,17 +43,15 @@ class LoginActivity : AppCompatActivity() {
             loading.setMessage("Loading...")
             loading.setCancelable(false)
 
-            loading.show()
-
             if (TextUtils.isEmpty(email)) {
                 Toast.makeText(this@LoginActivity, "Enter Email", Toast.LENGTH_SHORT).show()
             } else if (TextUtils.isEmpty(password)) {
                 Toast.makeText(this@LoginActivity, "Enter Password", Toast.LENGTH_SHORT).show()
             } else {
+                loading.show()
                 firebaseAuth.signInWithEmailAndPassword(email, password)
                     .addOnCompleteListener { task ->
                         if (task.isSuccessful) {
-                            loading.dismiss()
                             Toast.makeText(
                                 this@LoginActivity,
                                 "Login Successfull",
@@ -71,48 +74,50 @@ class LoginActivity : AppCompatActivity() {
     fun getData() {
         val uid = FirebaseAuth.getInstance().currentUser?.uid
         if (uid != null) {
-            val rootRef = FirebaseDatabase.getInstance().reference
-            val usersRef = rootRef.child("users")
+            val usersRef = FirebaseDatabase.getInstance().reference.child("users").child(uid)
 
-            // Query to find the user with the matching id
-            val query = usersRef.orderByChild("id").equalTo(uid)
-
-            query.addListenerForSingleValueEvent(object : ValueEventListener {
+            usersRef.addListenerForSingleValueEvent(object : ValueEventListener {
                 override fun onDataChange(dataSnapshot: DataSnapshot) {
+                    loading.dismiss()
                     if (dataSnapshot.exists()) {
-                        for (userSnapshot in dataSnapshot.children) {
-                            val user = userSnapshot.getValue(User::class.java)
-                            if (user != null) {
-                                saveUserData(user.nama, user.nim, user.email, user.role)
-                                val intent = Intent(this@LoginActivity, MainActivity::class.java)
-                                startActivity(intent)
-                                finish()
-                            } else {
-                                Log.d("FirebaseData", "No user data found for UID: $uid")
-                            }
+                        val user = dataSnapshot.getValue(User::class.java)
+                        if (user != null) {
+                            saveUserData(user.nama, user.tanggal_lahir, user.status, user.email, user.role)
+                            val intent = Intent(this@LoginActivity, MainActivity::class.java)
+                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                            startActivity(intent)
+                            finish()
+                        } else {
+                            Log.d("FirebaseData", "User data is null for UID: $uid")
+                            Toast.makeText(context, "Gagal memuat data pengguna.", Toast.LENGTH_SHORT).show()
                         }
                     } else {
                         Log.d("FirebaseData", "No user with id: $uid found")
+                        Toast.makeText(context, "Data pengguna tidak ditemukan.", Toast.LENGTH_SHORT).show()
                     }
                 }
 
                 override fun onCancelled(databaseError: DatabaseError) {
-                    // Failed to read value
+                    loading.dismiss()
                     Log.w("FirebaseData", "Failed to read value.", databaseError.toException())
+                    Toast.makeText(context, "Gagal terhubung ke database.", Toast.LENGTH_SHORT).show()
                 }
             })
         } else {
+            loading.dismiss()
             Log.w("FirebaseData", "User not logged in or UID is null")
         }
     }
 
-    fun saveUserData(nama:String, nim: String, email :String, role: String) {
+    fun saveUserData(nama: String, tanggalLahir: String, status: String, email: String, role: String) {
         val sharedPreferences = getSharedPreferences("UserPrefs", Context.MODE_PRIVATE)
         val editor = sharedPreferences.edit()
         editor.putString("nama", nama)
-        editor.putString("nim", nim)
+        editor.putString("tanggal_lahir", tanggalLahir)
+        editor.putString("status", status)
         editor.putString("email", email)
         editor.putString("role", role)
+        editor.remove("nim")
         editor.apply()
     }
 }

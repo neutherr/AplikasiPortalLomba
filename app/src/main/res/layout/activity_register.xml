@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -10,111 +9,132 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/black"
-        android:textSize="30sp"
-        android:textStyle="bold"
         android:gravity="center"
         android:layout_marginTop="50dp"
         android:layout_marginBottom="20dp"
-        android:text="Register"/>
+        android:text="Register"
+        android:textColor="@color/black"
+        android:textSize="30sp"
+        android:textStyle="bold" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@drawable/bg_radius_top"
-        android:padding="25dp"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="25dp">
 
-        <EditText
-            android:id="@+id/et_nama"
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Nama"
-            android:textColor="@color/black"
-            android:padding="12dp"
-            android:textSize="16sp"
-            android:background="@drawable/bg_edit_text"/>
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <EditText
+                    android:id="@+id/et_nama"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_edit_text"
+                    android:hint="Nama"
+                    android:padding="12dp"
+                    android:textColor="@color/black"
+                    android:textSize="16sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/spacing_mlarge" />
+
+                <EditText
+                    android:id="@+id/et_tanggal_lahir"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_edit_text"
+                    android:hint="Tanggal Lahir"
+                    android:focusable="false"
+                    android:padding="12dp"
+                    android:textColor="@color/black"
+                    android:textSize="16sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/spacing_mlarge" />
+
+                <Spinner
+                    android:id="@+id/sp_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_edit_text"
+                    android:padding="6dp"
+                    android:entries="@array/arr_status"/>
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/spacing_mlarge" />
+
+                <EditText
+                    android:id="@+id/et_email"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_edit_text"
+                    android:hint="Email"
+                    android:padding="12dp"
+                    android:textColor="@color/black"
+                    android:textSize="16sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/spacing_mlarge" />
+
+                <EditText
+                    android:id="@+id/et_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_edit_text"
+                    android:hint="Password"
+                    android:inputType="textPassword"
+                    android:padding="12dp"
+                    android:textColor="@color/black"
+                    android:textSize="16sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/spacing_mlarge" />
+
+                <EditText
+                    android:id="@+id/et_password_confirm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_edit_text"
+                    android:hint="Re-Password"
+                    android:inputType="textPassword"
+                    android:padding="12dp"
+                    android:textColor="@color/black"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </ScrollView>
 
         <View
             android:layout_width="0dp"
-            android:layout_height="@dimen/spacing_mlarge"/>
-
-        <EditText
-            android:id="@+id/et_nim"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="NIM"
-            android:textColor="@color/black"
-            android:padding="12dp"
-            android:textSize="16sp"
-            android:background="@drawable/bg_edit_text"/>
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="@dimen/spacing_mlarge"/>
-
-
-        <EditText
-            android:id="@+id/et_email"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Email"
-            android:textColor="@color/black"
-            android:padding="12dp"
-            android:textSize="16sp"
-            android:background="@drawable/bg_edit_text"/>
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="@dimen/spacing_mlarge"/>
-
-        <EditText
-            android:id="@+id/et_password"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Password"
-            android:textSize="16sp"
-            android:inputType="textPassword"
-            android:textColor="@color/black"
-            android:padding="12dp"
-            android:background="@drawable/bg_edit_text"/>
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="@dimen/spacing_mlarge"/>
-
-        <EditText
-            android:id="@+id/et_password_confirm"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Re-Password"
-            android:textSize="16sp"
-            android:inputType="textPassword"
-            android:textColor="@color/black"
-            android:padding="12dp"
-            android:background="@drawable/bg_edit_text"/>
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="@dimen/spacing_middle"/>
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="@dimen/spacing_xlarge"/>
+            android:layout_height="@dimen/spacing_xlarge" />
 
         <Button
             android:id="@+id/btn_login"
             android:layout_width="200dp"
             android:layout_height="wrap_content"
-            android:text="Register"
-            android:textColor="@color/white"
-            android:gravity="center"
             android:layout_gravity="center"
-            android:background="@drawable/bg_button_primary"/>
+            android:background="@drawable/bg_button_primary"
+            android:gravity="center"
+            android:text="Register"
+            android:textColor="@color/white" />
 
         <View
             android:layout_width="0dp"
-            android:layout_height="@dimen/spacing_middle"/>
+            android:layout_height="@dimen/spacing_middle" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -126,24 +146,21 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:text="Already have an account?"/>
+                android:text="Already have an account?"
+                android:textColor="@color/black" />
 
             <TextView
                 android:id="@+id/tv_sign_in"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/colorPrimary"
                 android:layout_marginHorizontal="20dp"
-                android:text="Sign In"/>
+                android:text="Sign In"
+                android:textColor="@color/colorPrimary" />
 
         </LinearLayout>
 
         <View
             android:layout_width="0dp"
-            android:layout_height="@dimen/spacing_xxlarge"/>
+            android:layout_height="@dimen/spacing_large" />
     </LinearLayout>
-
-
-
 </LinearLayout>

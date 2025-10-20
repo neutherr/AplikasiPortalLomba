@@ -14,7 +14,6 @@ import com.google.firebase.database.*
 import com.project.portallomba.adapter.RecyclerAdapterInputTeam
 import com.project.portallomba.databinding.ActivityRegisterLombaBinding
 import com.project.portallomba.model.AnggotaTeam
-import com.project.portallomba.model.Lomba
 import com.project.portallomba.model.Team
 import java.util.*
 
@@ -30,6 +29,7 @@ class RegisterLombaActivity : AppCompatActivity() {
     lateinit var adapter : RecyclerAdapterInputTeam
     lateinit var anggotaTeamSend : MutableList<AnggotaTeam>
     lateinit var anggotaTeamAllValid : MutableList<AnggotaTeam>
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterLombaBinding.inflate(layoutInflater)
@@ -53,7 +53,6 @@ class RegisterLombaActivity : AppCompatActivity() {
 
         binding.btnSubmit.setOnClickListener {
             anggotaTeamAllValid.clear()
-            Log.e("data-e", anggotaTeamSend[0].nim.toString())
             var error = false
             var index = 0
             for(dt in anggotaTeamSend){
@@ -90,53 +89,32 @@ class RegisterLombaActivity : AppCompatActivity() {
     }
 
     fun check(item : AnggotaTeam, index : Int): Boolean {
-        if (item.nim == "" && index == 0) {
-            Toast.makeText(context, "Enter NIM Ketua", Toast.LENGTH_SHORT).show()
+        val roleText = if (index == 0) "Ketua" else "Anggota ${index + 1}"
+
+        if (item.institusi.isEmpty()) {
+            Toast.makeText(context, "Masukkan Institusi untuk $roleText", Toast.LENGTH_SHORT).show()
+            return false
+        }
+        if (item.name.isEmpty()) {
+            Toast.makeText(context, "Masukkan Nama untuk $roleText", Toast.LENGTH_SHORT).show()
+            return false
+        }
+        if (item.email.isEmpty() || !isValidEmail(item.email)) {
+            Toast.makeText(context, "Masukkan Email yang valid untuk $roleText", Toast.LENGTH_SHORT).show()
+            return false
+        }
+        if (item.phone_number.isEmpty() || item.phone_number.length < 10) {
+            Toast.makeText(context, "Masukkan Nomor HP yang valid untuk $roleText", Toast.LENGTH_SHORT).show()
             return false
         }
 
-        if (item.nim.toString() != "") {
-            if (item.name.toString() == "") {
-                Toast.makeText(context, "Enter Nama", Toast.LENGTH_SHORT).show()
-                return false
-            } else if (item.email.toString() == "") {
-                Toast.makeText(context, "Enter Email", Toast.LENGTH_SHORT).show()
-                return false
-            }
-            else if (item.phone_number.toString() == "") {
-                Toast.makeText(context, "Enter Nomor HP", Toast.LENGTH_SHORT).show()
-                return false
-            } else if (!isValidEmail(item.email)) {
-                Toast.makeText(context, "Enter Email", Toast.LENGTH_SHORT).show()
-                return false
-            } else if (item.phone_number.length < 11 || item.phone_number.length > 13) {
-                Toast.makeText(context, "Nomor HP antara 11-13 digit", Toast.LENGTH_SHORT).show()
-                return false
-            }
-            addToModelData(
-                item.nim,
-                item.name,
-                item.email,
-                item.phone_number,
-                item.role
-            )
-        }
-
+        // Jika semua validasi lolos untuk item ini, tambahkan ke list
+        anggotaTeamAllValid.add(item)
         return true
     }
 
     fun isValidEmail(email: String): Boolean {
         return email.isNotEmpty() && Patterns.EMAIL_ADDRESS.matcher(email).matches()
-    }
-
-    fun addToModelData(nim: String, name: String, email: String, phone_number: String, role:String) {
-        val anggota = AnggotaTeam()
-        anggota.nim = nim
-        anggota.name = name
-        anggota.email = email
-        anggota.phone_number = phone_number
-        anggota.role = role
-        anggotaTeamAllValid.add(anggota)
     }
 
     fun saveData() {
@@ -149,7 +127,6 @@ class RegisterLombaActivity : AppCompatActivity() {
         val teamLombaRef: DatabaseReference = FirebaseDatabase.getInstance().reference.child("team_lomba")
         val newLombaKey: String = "${uid}_$id_lomba"
 
-        // Buat objek data tim
         val data = Team()
         data.id = newLombaKey
         data.id_lomba = id_lomba
@@ -158,40 +135,29 @@ class RegisterLombaActivity : AppCompatActivity() {
         data.anggota_team = anggotaTeamAllValid as ArrayList<AnggotaTeam>
         data.id_user = uid
 
-        // Cek dulu apakah user sudah terdaftar
         teamLombaRef.child(newLombaKey).addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 if (dataSnapshot.exists()) {
-                    // Jika sudah terdaftar, tampilkan pesan dan berhenti
                     loading.dismiss()
                     Toast.makeText(context, "Anda sudah terdaftar di event ini", Toast.LENGTH_SHORT).show()
                     binding.darksystem.visibility = View.GONE
                     binding.dialogConfirmation.visibility = View.GONE
                 } else {
-                    // Jika belum terdaftar, simpan data pendaftaran tim
                     teamLombaRef.child(newLombaKey).setValue(data)
                         .addOnSuccessListener {
-                            // SETELAH PENDAFTARAN TIM BERHASIL, GUNAKAN SERVER-SIDE INCREMENT
-                            Log.d("FirebaseSave", "Pendaftaran tim berhasil. Menambah jumlah partisipan...")
-
                             val lombaToUpdateRef = FirebaseDatabase.getInstance().reference.child("lomba").child(id_lomba)
-
-                            // Kode baru yang lebih sederhana dan aman
                             lombaToUpdateRef.child("participant").setValue(ServerValue.increment(1))
                                 .addOnSuccessListener {
-                                    Log.d("FirebaseUpdate", "Jumlah partisipan berhasil ditambah.")
                                     loading.dismiss()
                                     binding.dialogConfirmation.visibility = View.GONE
                                     binding.dialogSuccess.visibility = View.VISIBLE
                                 }
                                 .addOnFailureListener { e ->
-                                    Log.w("FirebaseUpdate", "Gagal menambah jumlah partisipan.", e)
                                     loading.dismiss()
                                     Toast.makeText(context, "Gagal memperbarui data lomba.", Toast.LENGTH_SHORT).show()
                                 }
                         }
                         .addOnFailureListener { e ->
-                            // Gagal saat menyimpan data pendaftaran tim
                             loading.dismiss()
                             Toast.makeText(applicationContext, "Gagal menyimpan data pendaftaran: ${e.message}", Toast.LENGTH_SHORT).show()
                         }
@@ -199,9 +165,7 @@ class RegisterLombaActivity : AppCompatActivity() {
             }
 
             override fun onCancelled(databaseError: DatabaseError) {
-                // Gagal saat memeriksa data
                 loading.dismiss()
-                Log.w("FirebaseData", "Gagal memeriksa pendaftaran: ", databaseError.toException())
                 Toast.makeText(context, "Terjadi kesalahan database.", Toast.LENGTH_SHORT).show()
             }
         })
